@@ -9,6 +9,11 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v3
         with: { gradle-version: '8.7' }
-      - run: unzip -o cps-mod.zip && gradle build
+      - name: build
+        run: |
+          ZIP=$(find . -iname '*cps*.zip' | head -n 1)
+          if [ -z "$ZIP" ]; then echo "ZIP YOK, once cps-mod.zip yukle"; ls -R; exit 1; fi
+          unzip -o "$ZIP"
+          gradle build
       - uses: actions/upload-artifact@v4
-        with: { name: cps-mod, path: build/libs/*.jar }
+        with: { name:
