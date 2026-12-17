@@ -16,4 +16,4 @@ jobs:
           unzip -o "$ZIP"
           gradle build
       - uses: actions/upload-artifact@v4
-        with: { name:
+        with: { name: cps-mod, path: build/libs/*.jar }
